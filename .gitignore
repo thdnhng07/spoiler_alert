@@ -1,6 +1,8 @@
 .venv
 .github
 
+__pycache__/
+
 # Raw data (large; never commit)
 datasets/
 
