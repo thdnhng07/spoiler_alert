@@ -4,7 +4,7 @@ The proposal is that spoiler tags on Goodreads are positive-unlabeled data, and 
 
 This document is the plan only. It contains no implementation code. Stage owners follow the split the team agreed on 16 December 2026, which replaces the roles in the proposal's acknowledgements.
 
-Owner colours in the diagrams: **blue** Trung (data, feature baselines, ĝ) · **green** Hieu (test scoring and evaluation, LLM, simulation, demo) · **amber** Thanh (GitHub and repo, context windows, neural training) · **purple** everyone (audit, report).
+Owner colours in the diagrams: **blue** Trung (data, feature baselines, ĝ) · **green** Hieu (test scoring and evaluation, audit design, LLM, simulation, demo) · **amber** Thanh (GitHub and repo, context windows, neural training) · **purple** everyone (annotation, audited analysis, report).
 
 ## 1. High-level pipeline
 
@@ -32,9 +32,9 @@ flowchart LR
     classDef thanh fill:#fef3c7,stroke:#b45309,color:#0f172a
     classDef team fill:#f3e8ff,stroke:#7e22ce,color:#0f172a
     class P1,P2,P4,P5 trung
-    class P7 hieu
+    class P7,P8a,P8b hieu
     class P0,P3,P6 thanh
-    class P8a,P8b,P9,CMP,P10 team
+    class P9,CMP,P10 team
 ```
 
 **Critical path.** The prevalence and mined audit samples need only ĝ from P5, so they are annotated while P6 trains. Their ĉ and c⁺ feed the M2 and M4 runs. Only the pairwise sample waits for every model to be scored in P7.
@@ -51,11 +51,11 @@ flowchart LR
 | P5 Cross-fitted ĝ | Trung | training sentences | out-of-fold ĝ; H (top 2% of untagged); random control; F; provisional ĉ; mined audit pool on test books | overlap of H and F reported |
 | P6 Neural training | Thanh | context windows, H, F, audit bounds on c | 11 core configs × 3 seeds, plus the extensions (§5) | every run logs config, split hash and seed; selection uses validation tags only |
 | P7 Test scoring and tag metrics | Hieu | every model and seed | score table; AP and lift over tag rate; P/R/F1; share of text hidden at 90% recall; bootstrap CIs over books | all models scored |
-| P8 Audit | everyone | ĝ strata, model scores | pre-registration; guideline; 2 pilots; mined (150), prevalence (300) and pairwise (2 × 150) labels | κ ≥ 0.6; 20% double-labelled and adjudicated |
+| P8 Audit | Hieu (everyone annotates) | ĝ strata, model scores | pre-registration; guideline; 2 pilots; mined (150), prevalence (300) and pairwise (2 × 150) labels | κ ≥ 0.6; 20% double-labelled and adjudicated |
 | P9 Audited analysis | everyone | audit labels, inclusion probabilities | ρ̂, ĉ, c⁺, c_E, c_U, false-tag rate, recall ratios, weighted precision, LLM agreement, Kendall τ between the tag and audit rankings | H1–H5 decided; gaps below the stated power marked unresolved |
 | P10 Simulation, report and demo | Hieu (simulation, demo); everyone (report, slides) | all results | simulation re-run at the audited values; ICML-format report; slides; Streamlit demo | submitted |
 
-**Audit work, shared by all three.** Everyone annotates a third of each sample, and 20% of items are labelled twice. The pre-registration, the guideline, the pilots and the H1–H5 decisions are written together. Each piece of audit code sits with the stage it draws on:
+**Audit work.** Hieu designs the audit: the pre-registration, the guideline and the pilots. Everyone annotates a third of each sample, and 20% of items are labelled twice. The audited analysis and the H1–H5 decisions (P9) are done together. Each piece of audit code sits with the stage it draws on:
 - **Trung:** sampling frames, inclusion probabilities and Horvitz–Thompson weights, from ĝ and the audit book list.
 - **Hieu:** the pairwise samples, drawn from the score table; LLM labels on the audited sentences; the annotation page, which lives in `app/` with the demo.
 - **Thanh:** feeding the audited ĉ and c⁺ into the M2 and M4 runs.
@@ -274,9 +274,9 @@ flowchart TD
     classDef thanh fill:#fef3c7,stroke:#b45309,color:#0f172a
     classDef team fill:#f3e8ff,stroke:#7e22ce,color:#0f172a
     classDef hyp fill:#fee2e2,stroke:#b91c1c,color:#0f172a
-    class V0,PI1,REV,PI2,PRE,ANN,S1,S2,S3,HT,RHO,CB,CT,FT,RR,WP,LA,DEC team
+    class ANN,HT,RHO,CB,CT,FT,RR,WP,LA,DEC team
     class G trung
-    class SCO hieu
+    class V0,PI1,REV,PI2,PRE,S1,S2,S3,SCO hieu
     class P6 thanh
     class H1,H2,H3,H4,H5,KAPPA hyp
 ```
