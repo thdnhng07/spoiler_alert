@@ -1,3 +1,11 @@
 .venv
 .github
-genre
+
+# Raw data (large; never commit)
+datasets/
+
+# macOS
+.DS_Store
+
+# claude
+CLAUDE.md
