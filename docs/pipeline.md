@@ -2,9 +2,9 @@
 
 The proposal is that spoiler tags on Goodreads are positive-unlabeled data, and that reviewers tag some kinds of spoiler more often than others. If so, two things follow. Hard negative mining can train on hidden spoilers. And scoring models against the tags can rank them in the wrong order. The project holds the encoder fixed and varies how untagged sentences are treated. It then compares model rankings on the tags with rankings on a blinded human audit.
 
-This document is the plan only. It contains no implementation code. Stage owners follow the roles in the proposal's acknowledgements, which are still to be confirmed.
+This document is the plan only. It contains no implementation code. Stage owners follow the split the team agreed on 16 December 2026, which replaces the roles in the proposal's acknowledgements.
 
-Owner colours in the diagrams: **blue** Trung (data, feature baselines) · **green** Hieu (neural models, treatments, LLM, demo) · **amber** Thanh (audit, simulation, evaluation) · **purple** everyone.
+Owner colours in the diagrams: **blue** Trung (data, feature baselines, ĝ) · **green** Hieu (test scoring and evaluation, LLM, simulation, demo) · **amber** Thanh (GitHub and repo, context windows, neural training) · **purple** everyone (audit, report).
 
 ## 1. High-level pipeline
 
@@ -13,9 +13,9 @@ flowchart LR
     P0["P0 Repo and environment hygiene"] --> P1["P1 Ingest and EDA"]
     P1 --> P2["P2 Work-grouped splits"]
     P2 --> P3["P3 Context windows"]
-    P3 --> P4["P4 Feature baselines (CPU)"]
+    P3 --> P4["P4 Feature baselines"]
     P3 --> P5["P5 Cross-fitted ĝ, mined set H, flagged set F"]
-    P5 --> P6["P6 Neural training (Colab GPU)"]
+    P5 --> P6["P6 Neural training"]
     P5 --> P8a["P8a Audit part 1: pre-registration, pilots, prevalence and mined samples"]
     P8a -->|"ĉ and c⁺"| P6
     P4 --> P7["P7 Test scoring and tag-based metrics"]
@@ -31,10 +31,10 @@ flowchart LR
     classDef hieu fill:#dcfce7,stroke:#15803d,color:#0f172a
     classDef thanh fill:#fef3c7,stroke:#b45309,color:#0f172a
     classDef team fill:#f3e8ff,stroke:#7e22ce,color:#0f172a
-    class P1,P2,P4 trung
-    class P3,P5,P6 hieu
-    class P0,P7,P8a,P8b,P9,CMP thanh
-    class P10 team
+    class P1,P2,P4,P5 trung
+    class P7 hieu
+    class P0,P3,P6 thanh
+    class P8a,P8b,P9,CMP,P10 team
 ```
 
 **Critical path.** The prevalence and mined audit samples need only ĝ from P5, so they are annotated while P6 trains. Their ĉ and c⁺ feed the M2 and M4 runs. Only the pairwise sample waits for every model to be scored in P7.
@@ -43,17 +43,22 @@ flowchart LR
 
 | Stage | Owner | Inputs | Outputs | Done when |
 |---|---|---|---|---|
-| P0 Repo and environment hygiene | Thanh | current repo | ignored data folders; pinned environment matching Colab; download script driven by config that also fetches `goodreads_books.json.gz` and verifies files; simulation scripts in `simulation/` | a fresh clone plus setup rebuilds `datasets/` and every integrity check passes |
+| P0 Repo and environment hygiene | Thanh | current repo | ignored data folders; pinned environment matching Colab; download script driven by config that also fetches `goodreads_books.json.gz` and verifies files; simulation scripts in `simulation/`; GitHub: branches, PR reviews and merges, CI running `tests/` | a fresh clone plus setup rebuilds `datasets/` and every integrity check passes |
 | P1 Ingest and EDA | Trung | spoiler file, raw file, book metadata | sentence-level Parquet table; EDA notebook; corpus stats table | counts match the paper (1,378,033 reviews, 25,475 books, 18,892 users, 17,672,655 sentences, 3.22% tagged) or the differences are explained |
 | P2 Splits and sampling | Trung | sentence table with `work_id` | 80/10/10 split grouped by work (~200k train sentences, validation, ~100k test pool); review-disjoint split; frozen list of ~50 audit books | leakage checks pass; split hash recorded |
-| P3 Context windows | Hieu | split tables | ±1-sentence context for every sentence; truncation report at 128 tokens | the target sentence is never truncated |
+| P3 Context windows | Thanh | split tables | ±1-sentence context for every sentence; truncation report at 128 tokens | the target sentence is never truncated |
 | P4 Feature baselines | Trung | train and validation splits | structural LR; TF-IDF + LR on both splits; + DF-IIF; + reviewer tag rate; SBERT + LR | tuned on validation tags; test scores written |
-| P5 Cross-fitted ĝ | Hieu | training sentences | out-of-fold ĝ; H (top 2% of untagged); random control; F; provisional ĉ; mined audit pool on test books | overlap of H and F reported |
-| P6 Neural training | Hieu | context windows, H, F, audit bounds on c | 11 core configs × 3 seeds, plus the extensions (§5) | every run logs config, split hash and seed; selection uses validation tags only |
-| P7 Test scoring and tag metrics | Thanh | every model and seed | score table; AP and lift over tag rate; P/R/F1; share of text hidden at 90% recall; bootstrap CIs over books | all models scored |
-| P8 Audit | Thanh (all annotate) | ĝ strata, model scores | pre-registration; guideline; 2 pilots; mined (150), prevalence (300) and pairwise (2 × 150) labels | κ ≥ 0.6; 20% double-labelled and adjudicated |
-| P9 Audited analysis | Thanh | audit labels, inclusion probabilities | ρ̂, ĉ, c⁺, c_E, c_U, false-tag rate, recall ratios, weighted precision, LLM agreement, Kendall τ between the tag and audit rankings | H1–H5 decided; gaps below the stated power marked unresolved |
-| P10 Report and demo | all | all results | simulation re-run at the audited values; ICML-format report; slides; Streamlit demo | submitted |
+| P5 Cross-fitted ĝ | Trung | training sentences | out-of-fold ĝ; H (top 2% of untagged); random control; F; provisional ĉ; mined audit pool on test books | overlap of H and F reported |
+| P6 Neural training | Thanh | context windows, H, F, audit bounds on c | 11 core configs × 3 seeds, plus the extensions (§5) | every run logs config, split hash and seed; selection uses validation tags only |
+| P7 Test scoring and tag metrics | Hieu | every model and seed | score table; AP and lift over tag rate; P/R/F1; share of text hidden at 90% recall; bootstrap CIs over books | all models scored |
+| P8 Audit | everyone | ĝ strata, model scores | pre-registration; guideline; 2 pilots; mined (150), prevalence (300) and pairwise (2 × 150) labels | κ ≥ 0.6; 20% double-labelled and adjudicated |
+| P9 Audited analysis | everyone | audit labels, inclusion probabilities | ρ̂, ĉ, c⁺, c_E, c_U, false-tag rate, recall ratios, weighted precision, LLM agreement, Kendall τ between the tag and audit rankings | H1–H5 decided; gaps below the stated power marked unresolved |
+| P10 Simulation, report and demo | Hieu (simulation, demo); everyone (report, slides) | all results | simulation re-run at the audited values; ICML-format report; slides; Streamlit demo | submitted |
+
+**Audit work, shared by all three.** Everyone annotates a third of each sample, and 20% of items are labelled twice. The pre-registration, the guideline, the pilots and the H1–H5 decisions are written together. Each piece of audit code sits with the stage it draws on:
+- **Trung:** sampling frames, inclusion probabilities and Horvitz–Thompson weights, from ĝ and the audit book list.
+- **Hieu:** the pairwise samples, drawn from the score table; LLM labels on the audited sentences; the annotation page, which lives in `app/` with the demo.
+- **Thanh:** feeding the audited ĉ and c⁺ into the M2 and M4 runs.
 
 ## 3. Low level: data and splits (P0–P2)
 
@@ -143,11 +148,13 @@ flowchart TD
     M5 --> ENC
     M7 --> ENC
 
-    classDef hieu fill:#dcfce7,stroke:#15803d,color:#0f172a
+    classDef trung fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
     classDef thanh fill:#fef3c7,stroke:#b45309,color:#0f172a
+    classDef team fill:#f3e8ff,stroke:#7e22ce,color:#0f172a
     classDef ext fill:#ecfeff,stroke:#0e7490,color:#0f172a,stroke-dasharray:4 3
-    class TR,CF,G,H,RC,F,M0,M1,M1C,M2,M3,M4,ENC hieu
-    class AUD thanh
+    class TR,CF,G,H,RC,F trung
+    class M0,M1,M1C,M2,M3,M4,ENC thanh
+    class AUD team
     class M5,M6,M7,LLM ext
 ```
 
@@ -157,14 +164,14 @@ Dashed outlines are additions to the proposal. M1 and M2 treat largely the same 
 
 ```mermaid
 flowchart LR
-    subgraph CPU["CPU baselines (P4)"]
+    subgraph BASE["Feature baselines (P4)"]
         L1["Structural LR"]
         L2["TF-IDF + LR, book- and review-disjoint"]
         L3["TF-IDF + LR + DF-IIF"]
         L4["TF-IDF + LR + reviewer tag rate"]
         L5["Sentence-BERT + LR"]
     end
-    subgraph GPU["Neural encoders (P6), each with 3 seeds"]
+    subgraph NEURAL["Neural encoders (P6), each with 3 seeds"]
         D1["DistilBERT, sentence only: weighted CE"]
         D2["DistilBERT, ±1 context (main): M0 to M7 and the M1 control"]
         E1["E1 DeBERTa-v3-base, ±1 context: M0, M1, M4"]
@@ -198,11 +205,13 @@ flowchart LR
     classDef trung fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
     classDef hieu fill:#dcfce7,stroke:#15803d,color:#0f172a
     classDef thanh fill:#fef3c7,stroke:#b45309,color:#0f172a
+    classDef team fill:#f3e8ff,stroke:#7e22ce,color:#0f172a
     classDef ext fill:#ecfeff,stroke:#0e7490,color:#0f172a,stroke-dasharray:4 3
     class L1,L2,L3,L4,L5 trung
-    class D1,D2 hieu
+    class D1,D2 thanh
     class E1,B1,C1,C2 ext
-    class LLM,SC,TAG,AS thanh
+    class LLM,SC,TAG hieu
+    class AS team
 ```
 
 ## 6. Low level: audit and hypotheses (P8–P9)
@@ -260,11 +269,15 @@ flowchart TD
     H4 --> DEC
     H5 --> DEC
 
+    classDef trung fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+    classDef hieu fill:#dcfce7,stroke:#15803d,color:#0f172a
     classDef thanh fill:#fef3c7,stroke:#b45309,color:#0f172a
     classDef team fill:#f3e8ff,stroke:#7e22ce,color:#0f172a
     classDef hyp fill:#fee2e2,stroke:#b91c1c,color:#0f172a
-    class V0,PI1,REV,PI2,PRE,ANN team
-    class G,SCO,S1,S2,S3,HT,RHO,CB,CT,FT,RR,WP,LA,DEC,P6 thanh
+    class V0,PI1,REV,PI2,PRE,ANN,S1,S2,S3,HT,RHO,CB,CT,FT,RR,WP,LA,DEC team
+    class G trung
+    class SCO hieu
+    class P6 thanh
     class H1,H2,H3,H4,H5,KAPPA hyp
 ```
 
