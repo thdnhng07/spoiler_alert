@@ -1,0 +1,10 @@
+# P8: annotation page with invented items, for trying the page before any real data exists.
+# Run: streamlit run app/annotate.py -- --config configs/annotation_mock.yaml
+stage: P8
+batch: mock
+items: mock                       # built-in invented items (src/spoiler_shield/audit/mock.py)
+assignment: null                  # null: everyone labels every item, in their own order
+output_dir: data/mock_annotations # gitignored; mock answers never reach audit/
+guideline: audit/guideline.md
+guideline_version: v0-draft
+annotators: [hieu, thanh, trung]

@@ -1,0 +1,37 @@
+# P8: pilot 1 (60 sentences, all three annotators label all of them; Fleiss' kappa gate).
+# Not runnable yet: it needs P1 (sentence table, book descriptions), P3 (±2 view) and plot
+# summaries for the pilot books. Formats: docs/interfaces.md.
+#
+# 1. Build the items and the assignment:
+#      python scripts/p8_prepare_batch.py --config configs/annotation_pilot1.yaml
+# 2. Annotate:
+#      streamlit run app/annotate.py -- --config configs/annotation_pilot1.yaml
+# 3. Agreement and disagreements:
+#      python scripts/p8_agreement.py --config configs/annotation_pilot1.yaml
+stage: P8
+batch: pilot1
+
+# Page inputs and outputs
+items: data/audit/pilot1_items.jsonl          # holds review text: gitignored data/
+assignment: audit/assignments/pilot1.csv      # IDs only
+output_dir: audit/annotations                 # answers go to audit/annotations/pilot1/<name>.csv
+guideline: audit/guideline.md
+guideline_version: v0
+annotators: [hieu, thanh, trung]
+
+# Building the batch (scripts/p8_prepare_batch.py)
+build:
+  # sentence_id[, sample]: the pilot sentences. Pilot sentences come from books outside the
+  # audit-book list (preregistration section 4) and never enter any estimate.
+  sample: audit/frames/pilot1_sample.csv
+  context_view: data/p3/annotation_view.parquet  # Thanh, P3: sentence_id, work_id, left2..right2
+  books: data/p1/books.parquet                   # Trung, P1: work_id, title, description
+  summaries: data/summaries/plot_summaries.parquet  # work_id, plot_summary (owner to agree)
+  require_summary: true
+  manifest: audit/items/pilot1_manifest.csv      # item_id -> sentence_id, IDs only
+  assignment_mode: all                           # all (pilots) | split (audit samples)
+  double_fraction: 0.2                           # used by split mode only
+
+agreement:
+  kappa_target: 0.6
+  results: results/audit/pilot1_agreement.json
