@@ -1,0 +1,50 @@
+# P7: tag-based metrics on the test pool (owner: Hieu).
+# Run: python scripts/p7_tag_metrics.py --config configs/p7_metrics.yaml
+# Input formats: docs/interfaces.md. Paths are relative to the repo root.
+stage: P7
+
+inputs:
+  # One row per validation or test sentence (P2 split tables + P3 evaluation flags):
+  # sentence_id, split, work_id, tag, n_chars, [position, tag_run, split_hash]
+  sentences: data/eval/sentences.parquet
+  # Long score table(s): sentence_id, model, seed, split, score. A glob, so P4 and P6 can
+  # each write their own files.
+  scores: data/scores/*.parquet
+
+# Fill in once P2 freezes the split; the run stops if the table carries a different hash.
+expected_split_hash: null
+
+outputs:
+  dir: results/p7
+
+# null = every model found in the score files. Names follow the proposal (CLAUDE.md).
+models: null
+
+# Thresholds are always chosen on validation tags only (max F1, and the highest threshold
+# reaching the recall target); the test pool never chooses anything.
+recall_target: 0.9
+
+bootstrap:
+  n_resamples: 1000
+  ci_level: 0.95
+  group: work_id            # resample books (works), not sentences
+  # derive_seed("spoiler-shield/p7/bootstrap"), see src/spoiler_shield/audit/seeds.py
+  seed: 2076161492
+
+# Paired differences (model_a - model_b) on the same resamples.
+# Pairs here follow the pre-registered audit pairs; model IDs to be agreed (docs/interfaces.md).
+pairs:
+  - [M1, M4]
+  - [D1, M0]
+
+# Test-pool slices. "rows" keeps matching rows; "positives" keeps every untagged row and only
+# the matching tagged rows. The last three come from Thanh's P3 proposals (H4 checks) and need
+# the P3 evaluation flags `position` and `tag_run` in the sentence table.
+subsets:
+  - name: all
+  - name: middle_only
+    rows: {position: [middle]}
+  - name: run_start
+    positives: {tag_run: [start]}
+  - name: run_inside
+    positives: {tag_run: [inside]}
