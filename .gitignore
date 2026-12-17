@@ -6,6 +6,12 @@ __pycache__/
 # Raw data (large; never commit)
 datasets/
 
+# Derived data and anything holding review text (annotation items, context windows, scores)
+data/
+
+# Test cache
+.pytest_cache/
+
 # macOS
 .DS_Store
 
