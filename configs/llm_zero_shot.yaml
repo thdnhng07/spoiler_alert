@@ -1,0 +1,20 @@
+# Zero-shot LLM labels (owner: Hieu). Runs on Colab, not locally.
+#   python scripts/llm_label.py --config configs/llm_zero_shot.yaml --limit 50   # timing run first
+# CLAUDE.md: ask the team before any run expected to take more than about an hour of GPU time.
+stage: LLM labels (P8/P9 audit comparison; M6 filter input for P6)
+
+model: Qwen/Qwen2.5-7B-Instruct
+revision: null            # pin a commit hash before the real run; the manifest records it
+# fp16 weights of a 7B model take about 15 GB, which does not fit a 16 GB T4 with activations,
+# so the default is 4-bit. Record the choice in the report (to agree with the team).
+quantization: 4bit        # 4bit | null (fp16, needs a larger GPU)
+batch_size: 8
+max_new_tokens: 24        # "Spoiler: yes\nType: explicit\nConfidence: 3" fits easily
+seed: 1997613885          # derive_seed("spoiler-shield/llm/zero-shot"); decoding is greedy anyway
+
+inputs:
+  items: data/audit/prevalence_items.jsonl   # blind items, same file the annotation page reads
+
+outputs:
+  labels: audit/llm_labels/prevalence.csv    # IDs and labels only (committable)
+  raw_output: null                           # e.g. data/llm_raw/prevalence.tsv for debugging
