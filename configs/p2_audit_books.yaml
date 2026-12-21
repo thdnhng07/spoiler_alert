@@ -1,0 +1,27 @@
+# P2: the frozen list of audit books (owner: Trung).
+# Run after scripts/p2_splits.py: python scripts/p2_audit_books.py --config configs/p2_audit_books.yaml
+stage: P2
+
+inputs:
+  works: splits/works.csv
+  split_manifest: splits/manifest.json
+  test: data/splits/test.parquet
+  editions: data/p1/editions.parquet
+  books: data/p1/books.parquet
+  book_metadata: datasets/goodreads_books.json.gz          # author IDs per edition
+  authors: datasets/goodreads_book_authors.json.gz         # author names (UCSD Book Graph)
+  # CMU Book Summary Dataset, third-party copy: huggingface.co/datasets/textminr/cmu-book-summaries,
+  # revision 7ac8bfa32d242c0e1a4133f0b0cbfefa965ec3d3 (the CMU server was unreachable 2026-12-21).
+  summaries: datasets/cmu_booksummaries/cmu_book_summaries_hf.parquet
+
+outputs:
+  audit_books: splits/audit_books.csv                  # frozen, IDs and counts only, committed
+  manifest: splits/audit_books_manifest.json
+  plot_summaries: data/summaries/plot_summaries.parquet  # docs/interfaces.md section 5; never commit
+
+# A book is an audit book if it is a test work with a matched summary, a publisher description, and
+# at least this much text. No tag is used. The mined sample needs 150 sentences from the top 2% of
+# untagged ones, i.e. at least 7,500 untagged sentences in all; that is why every eligible book is in.
+min_sentences: 50
+min_summary_words: 100
+mined_sample: {size: 150, top_share: 0.02}

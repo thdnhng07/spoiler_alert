@@ -1,0 +1,73 @@
+{
+  "created_utc": "2026-12-21T13:12:41+00:00",
+  "git_commit": "347a80dc2a5fc8f5ec59e0abfba53cf4e5170205-dirty",
+  "config": {
+    "stage": "P2",
+    "inputs": {
+      "works": "splits/works.csv",
+      "split_manifest": "splits/manifest.json",
+      "test": "data/splits/test.parquet",
+      "editions": "data/p1/editions.parquet",
+      "books": "data/p1/books.parquet",
+      "book_metadata": "datasets/goodreads_books.json.gz",
+      "authors": "datasets/goodreads_book_authors.json.gz",
+      "summaries": "datasets/cmu_booksummaries/cmu_book_summaries_hf.parquet"
+    },
+    "outputs": {
+      "audit_books": "splits/audit_books.csv",
+      "manifest": "splits/audit_books_manifest.json",
+      "plot_summaries": "data/summaries/plot_summaries.parquet"
+    },
+    "min_sentences": 50,
+    "min_summary_words": 100,
+    "mined_sample": {
+      "size": 150,
+      "top_share": 0.02
+    }
+  },
+  "inputs": {
+    "works": {
+      "path": "splits/works.csv",
+      "sha256": "0134d839fd23316a31b9e2deb1cf2660e160f5844a30dc232288436e27ec4645"
+    },
+    "split_manifest": {
+      "path": "splits/manifest.json",
+      "sha256": "9cb194a81c55f14fd5a3e57cfdf125252fe268d52899330f437190371d502d39"
+    },
+    "test": {
+      "path": "data/splits/test.parquet",
+      "sha256": "86237880835911c4625153584aad61c7afdb4a832d29e6d29617f72ebe67e139"
+    },
+    "editions": {
+      "path": "data/p1/editions.parquet",
+      "sha256": "17b20b6e68c9a536e76d6a67bec0d73d57d9798758247a11b0473ec5a1015f18"
+    },
+    "books": {
+      "path": "data/p1/books.parquet",
+      "sha256": "50f05799b330e6fa175e4107ebb4a5349cc2727f49870a264051685a5abda1da"
+    },
+    "book_metadata": {
+      "path": "datasets/goodreads_books.json.gz",
+      "sha256": "95429b566e68e713746251f14d36e727adc676a2088e940909d19c47c865a480"
+    },
+    "authors": {
+      "path": "datasets/goodreads_book_authors.json.gz",
+      "sha256": "85e6628dee5102c70a4a296f6d68c10ff60b0cf72714444b1e721abeffe9f22d"
+    },
+    "summaries": {
+      "path": "datasets/cmu_booksummaries/cmu_book_summaries_hf.parquet",
+      "sha256": "83cf2085ffac23bacdda457632ed46ac029674d8c55fc17ec0db438e26899998"
+    }
+  },
+  "stage": "P2",
+  "split_hash": "3aa788356124fe435455ae3b57c1b69a5055e774e3f44dee57bc1948192f285e",
+  "audit_books_hash": "407f94fa9cdec588a3adbeab0dc0be7cf288c1b6f5fe7c99997f653fdbf21733",
+  "counts": {
+    "evaluation_works_with_summary": 460,
+    "audit_books": 70,
+    "sentences": 8792,
+    "untagged": 8496,
+    "tagged": 296,
+    "mined_pool": 169
+  }
+}
