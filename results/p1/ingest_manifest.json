@@ -1,0 +1,129 @@
+{
+  "created_utc": "2026-12-21T01:15:02+00:00",
+  "git_commit": "96ee2cfe689dad13ffb2cebc3762dd24de3d83e0-dirty",
+  "config": {
+    "stage": "P1",
+    "inputs": {
+      "reviews": "datasets/goodreads_reviews_spoiler.json.gz",
+      "reviews_raw": "datasets/goodreads_reviews_spoiler_raw.json.gz",
+      "books": "datasets/goodreads_books.json.gz"
+    },
+    "outputs": {
+      "sentences": "data/p1/sentences.parquet",
+      "reviews": "data/p1/reviews.parquet",
+      "editions": "data/p1/editions.parquet",
+      "books": "data/p1/books.parquet",
+      "segmentation": "data/p1/segmentation.parquet",
+      "manifest": "results/p1/ingest_manifest.json",
+      "stats_dir": "results/p1"
+    },
+    "chunk_sentences": 200000,
+    "expected": {
+      "reviews": 1378033,
+      "books": 25475,
+      "users": 18892,
+      "sentences": 17672655,
+      "tagged_pct": 3.22
+    },
+    "genres": {
+      "romance": [
+        "romance",
+        "contemporary-romance",
+        "historical-romance",
+        "paranormal-romance",
+        "new-adult",
+        "erotica",
+        "chick-lit"
+      ],
+      "fantasy_paranormal": [
+        "fantasy",
+        "urban-fantasy",
+        "paranormal",
+        "vampires",
+        "magic",
+        "supernatural"
+      ],
+      "science_fiction": [
+        "science-fiction",
+        "sci-fi",
+        "scifi",
+        "dystopian",
+        "dystopia",
+        "sf"
+      ],
+      "mystery_thriller": [
+        "mystery",
+        "thriller",
+        "crime",
+        "suspense",
+        "mysteries",
+        "detective"
+      ],
+      "young_adult": [
+        "young-adult",
+        "ya",
+        "teen"
+      ],
+      "children": [
+        "childrens",
+        "children",
+        "children-s",
+        "kids",
+        "picture-books",
+        "middle-grade"
+      ],
+      "comics": [
+        "graphic-novels",
+        "graphic-novel",
+        "comics",
+        "manga"
+      ],
+      "historical_fiction": [
+        "historical-fiction"
+      ],
+      "horror": [
+        "horror"
+      ],
+      "nonfiction": [
+        "non-fiction",
+        "nonfiction",
+        "history",
+        "biography",
+        "memoir",
+        "memoirs",
+        "science",
+        "self-help"
+      ],
+      "classics_literary": [
+        "classics",
+        "classic",
+        "literary-fiction",
+        "literature",
+        "poetry"
+      ]
+    }
+  },
+  "inputs": {
+    "reviews": {
+      "path": "datasets/goodreads_reviews_spoiler.json.gz",
+      "sha256": "d0bbc2106e29dd4ccc5a5bdffdd6a2c84b7dcf60053d774b3e7b8f20d585b80f"
+    },
+    "reviews_raw": {
+      "path": "datasets/goodreads_reviews_spoiler_raw.json.gz",
+      "sha256": "fc33bc74582c159bace17e736ad561fe8712de0255548fe6da0f53f396dda3f3"
+    },
+    "books": {
+      "path": "datasets/goodreads_books.json.gz",
+      "sha256": "95429b566e68e713746251f14d36e727adc676a2088e940909d19c47c865a480"
+    }
+  },
+  "stage": "P1",
+  "counts": {
+    "markup_stripped": 123,
+    "empty_after_strip": 23,
+    "raw_out_of_order": 1,
+    "reviews": 1378033,
+    "sentences": 17672655,
+    "reviews_with_markers": 89686
+  }
+}

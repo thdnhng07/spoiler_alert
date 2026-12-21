@@ -1,3 +1,9 @@
 pandas
 requests
 tqdm
+numpy
+pyarrow
+PyYAML
+matplotlib
+jupyter
+pytest

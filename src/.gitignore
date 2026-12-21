@@ -1,0 +1,3 @@
+# The root "data/" rule is for derived data; this package is code and must be tracked.
+!spoiler_shield/data/
+__pycache__/
