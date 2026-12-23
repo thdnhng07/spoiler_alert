@@ -46,7 +46,7 @@ flowchart LR
 | P0 Repo and environment hygiene | Thanh | current repo | ignored data folders; pinned environment matching Colab; download script driven by config that also fetches `goodreads_books.json.gz` and verifies files; simulation scripts in `simulation/`; GitHub: branches, PR reviews and merges, CI running `tests/` | a fresh clone plus setup rebuilds `datasets/` and every integrity check passes |
 | P1 Ingest and EDA | Trung | spoiler file, raw file, book metadata | sentence-level Parquet table; EDA notebook; corpus stats table | counts match the paper (1,378,033 reviews, 25,475 books, 18,892 users, 17,672,655 sentences, 3.22% tagged) or the differences are explained |
 | P2 Splits and sampling | Trung | sentence table with `work_id` | 80/10/10 split grouped by work (~200k train sentences, validation, ~100k test pool); review-disjoint split; frozen list of ~50 audit books | leakage checks pass; split hash recorded |
-| P3 Context windows | Thanh | split tables | ±1-sentence context for every sentence; truncation report at 128 tokens | the target sentence is never truncated |
+| P3 Context windows ([detailed plan](p3-context-windows.md)) | Thanh | split tables | ±1-sentence context for every sentence; truncation report at 128 tokens | the target is never truncated; every window stays in its review; no site markup; report and manifest committed |
 | P4 Feature baselines | Trung | train and validation splits | structural LR; TF-IDF + LR on both splits; + DF-IIF; + reviewer tag rate; SBERT + LR | tuned on validation tags; test scores written |
 | P5 Cross-fitted ĝ | Trung | training sentences | out-of-fold ĝ; H (top 2% of untagged); random control; F; provisional ĉ; mined audit pool on test books | overlap of H and F reported |
 | P6 Neural training | Thanh | context windows, H, F, audit bounds on c | 11 core configs × 3 seeds, plus the extensions (§5) | every run logs config, split hash and seed; selection uses validation tags only |
@@ -336,4 +336,4 @@ flowchart TD
 
 - `goodreads_books.json.gz` (UCSD Book Graph): descriptions, `work_id`, series.
 - Plot summaries for the audit books: the CMU Book Summary Dataset, with Wikipedia as a fallback.
-- `datasets/goodreads_reviews_dedup.json.gz` is truncated (161 MB of about 5 GB) and is not needed, so it can be deleted.
+- `datasets/goodreads_reviews_dedup.json.gz` is now fully downloaded (5.3 GB; its size matches the server and the gzip check passes). The plan doesn't use it, so it can be deleted to save space.
