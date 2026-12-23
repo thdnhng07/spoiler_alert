@@ -1,0 +1,44 @@
+# P1: ingest and corpus statistics (owner: Trung).
+# Run: python scripts/p1_ingest.py --config configs/p1_ingest.yaml
+#      python scripts/p1_stats.py  --config configs/p1_ingest.yaml
+# Paths are relative to the repo root.
+stage: P1
+
+inputs:
+  reviews: datasets/goodreads_reviews_spoiler.json.gz          # sentence tags
+  reviews_raw: datasets/goodreads_reviews_spoiler_raw.json.gz  # raw text with spoiler markers
+  books: datasets/goodreads_books.json.gz                      # work_id, description, series
+
+outputs:
+  sentences: data/p1/sentences.parquet        # one row per sentence (review text: never commit)
+  reviews: data/p1/reviews.parquet            # one row per review, no text
+  editions: data/p1/editions.parquet          # one row per corpus book_id
+  books: data/p1/books.parquet                # one row per work: the docs/interfaces.md table
+  segmentation: data/p1/segmentation.parquet  # one row per review with spoiler markers
+  manifest: results/p1/ingest_manifest.json
+  stats_dir: results/p1
+
+chunk_sentences: 200000   # rows per Parquet row group; bounds memory use
+
+# The paper's counts (CLAUDE.md). The stats step reports every difference.
+expected:
+  reviews: 1378033
+  books: 25475
+  users: 18892
+  sentences: 17672655
+  tagged_pct: 3.22        # compared at two decimals
+
+# Coarse genre for P2's stratification: shelf votes are summed over these names and the
+# largest total wins (ties: first listed). Books matching none are "unknown".
+genres:
+  romance: [romance, contemporary-romance, historical-romance, paranormal-romance, new-adult, erotica, chick-lit]
+  fantasy_paranormal: [fantasy, urban-fantasy, paranormal, vampires, magic, supernatural]
+  science_fiction: [science-fiction, sci-fi, scifi, dystopian, dystopia, sf]
+  mystery_thriller: [mystery, thriller, crime, suspense, mysteries, detective]
+  young_adult: [young-adult, ya, teen]
+  children: [childrens, children, children-s, kids, picture-books, middle-grade]
+  comics: [graphic-novels, graphic-novel, comics, manga]
+  historical_fiction: [historical-fiction]
+  horror: [horror]
+  nonfiction: [non-fiction, nonfiction, history, biography, memoir, memoirs, science, self-help]
+  classics_literary: [classics, classic, literary-fiction, literature, poetry]

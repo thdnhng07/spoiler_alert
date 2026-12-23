@@ -1,0 +1,6 @@
+quantity,observed,expected,difference,matches
+reviews,1378033.0,1378033.0,0.0,True
+books,25475.0,25475.0,0.0,True
+users,18892.0,18892.0,0.0,True
+sentences,17672655.0,17672655.0,0.0,True
+tagged_pct,3.223760097167064,3.22,0.0,True

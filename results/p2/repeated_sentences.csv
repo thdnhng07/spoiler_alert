@@ -1,0 +1,5 @@
+train_sample,sample,repeated_pct,repeated_8plus_words,repeated_8plus_words_pct
+train,validation,4.8976,205,0.2813
+train,test,4.7348,202,0.2742
+train_review_disjoint,validation,5.0526,253,0.3472
+train_review_disjoint,test,4.9658,299,0.4058

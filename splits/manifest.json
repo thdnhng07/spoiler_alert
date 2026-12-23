@@ -1,0 +1,60 @@
+{
+  "created_utc": "2026-12-21T12:54:58+00:00",
+  "git_commit": "347a80dc2a5fc8f5ec59e0abfba53cf4e5170205-dirty",
+  "config": {
+    "stage": "P2",
+    "inputs": {
+      "sentences": "data/p1/sentences.parquet",
+      "reviews": "data/p1/reviews.parquet",
+      "books": "data/p1/books.parquet"
+    },
+    "outputs": {
+      "works": "splits/works.csv",
+      "reviews": "splits/reviews.csv",
+      "manifest": "splits/manifest.json",
+      "tables_dir": "data/splits",
+      "eval_table": "data/eval/sentences.parquet",
+      "stats_dir": "results/p2"
+    },
+    "seed": "spoiler-shield/p2/splits",
+    "block": {
+      "train": 8,
+      "validation": 1,
+      "test": 1
+    },
+    "sentences": {
+      "train": 200000,
+      "validation": 100000,
+      "test": 100000,
+      "train_review_disjoint": 200000
+    },
+    "max_reviews_per_work": 20,
+    "repeat_min_words": 8
+  },
+  "inputs": {
+    "sentences": {
+      "path": "data/p1/sentences.parquet",
+      "sha256": "08ebea98644afb33e5f23e455e9eb38f4c26acae5c0c326b2c72c4226adeed11"
+    },
+    "reviews": {
+      "path": "data/p1/reviews.parquet",
+      "sha256": "30ac912187e35e8a60b207f558f64b8fd9a4929f6a7f18f34923ddfd68040a4a"
+    },
+    "books": {
+      "path": "data/p1/books.parquet",
+      "sha256": "50f05799b330e6fa175e4107ebb4a5349cc2727f49870a264051685a5abda1da"
+    }
+  },
+  "stage": "P2",
+  "split_hash": "3aa788356124fe435455ae3b57c1b69a5055e774e3f44dee57bc1948192f285e",
+  "leakage_checks": [
+    "every work has exactly one split",
+    "every review belongs to the work P1 gives it",
+    "train, validation and test reviews come only from works of that split",
+    "review-disjoint training reviews come only from validation and test works",
+    "no review is in two samples",
+    "no review text is in two samples",
+    "no work has more than 20 reviews in a sample",
+    "every sampled review is complete"
+  ]
+}

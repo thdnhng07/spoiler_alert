@@ -1,0 +1,5 @@
+sample,works,reviews,sentences,tagged,tagged_pct,users,sentences_by_train_users_pct,sentences_series_in_train_pct,sentences_work_in_review_disjoint_pct,works_at_cap
+train,6829,15164,200002,6441,3.2205,7546,100.0,0.0,0.0,44
+validation,1729,7548,100008,2578,2.5778,4759,76.8749,51.5599,93.3995,78
+test,1729,7707,100004,3345,3.3449,4953,75.748,50.946,94.0942,80
+train_review_disjoint,3445,15739,200087,5672,2.8348,7445,76.9175,52.2553,100.0,175
