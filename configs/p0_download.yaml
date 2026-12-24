@@ -1,0 +1,23 @@
+# P0: raw files (owner: Thanh). Run: python download.py
+# Each file is checked against its SHA-256: the ones recorded in results/p1/ingest_manifest.json and
+# splits/audit_books_manifest.json, so everyone builds the tables from the same bytes.
+stage: P0
+
+files:
+  # P1. Source: UCSD Book Graph, academic use only.
+  datasets/goodreads_reviews_spoiler.json.gz:      # sentence tags, 0.6 GB
+    url: https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/goodreads_reviews_spoiler.json.gz
+    sha256: d0bbc2106e29dd4ccc5a5bdffdd6a2c84b7dcf60053d774b3e7b8f20d585b80f
+  datasets/goodreads_reviews_spoiler_raw.json.gz:  # raw text with spoiler markers, 0.7 GB
+    url: https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/goodreads_reviews_spoiler_raw.json.gz
+    sha256: fc33bc74582c159bace17e736ad561fe8712de0255548fe6da0f53f396dda3f3
+  datasets/goodreads_books.json.gz:                # work_id, description, series, 2.1 GB
+    url: https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/goodreads_books.json.gz
+    sha256: 95429b566e68e713746251f14d36e727adc676a2088e940909d19c47c865a480
+  # P2 audit books only.
+  datasets/goodreads_book_authors.json.gz:         # author names, 18 MB
+    url: https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/goodreads_book_authors.json.gz
+    sha256: 85e6628dee5102c70a4a296f6d68c10ff60b0cf72714444b1e721abeffe9f22d
+  datasets/cmu_booksummaries/cmu_book_summaries_hf.parquet:  # plot summaries, 26 MB
+    url: https://huggingface.co/datasets/textminr/cmu-book-summaries/resolve/7ac8bfa32d242c0e1a4133f0b0cbfefa965ec3d3/data/train-00000-of-00001-793a356a05565f41.parquet
+    sha256: 83cf2085ffac23bacdda457632ed46ac029674d8c55fc17ec0db438e26899998
