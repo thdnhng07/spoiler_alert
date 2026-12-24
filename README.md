@@ -5,7 +5,18 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-Run `download.py` to down load the dataset
+```bash
+pip install -r requirements.txt
+python -m pytest tests
+python download.py
+```
+
+`download.py` fetches the raw files listed in `configs/p0_download.yaml` (3.4 GB) and checks each one's
+SHA-256. Files you already have are checked, not downloaded again.
+
+Commit your code before a run whose results you will commit: each manifest records the git commit, and
+adds `-dirty` when `src/`, `scripts/` or `configs/` had uncommitted changes. The first P1 and P2 manifests
+were written before their code was committed; that code is in `347a80d` (P1) and `28f3af3` (P2).
 
 
 ## P1: ingest and EDA
@@ -14,8 +25,6 @@ Needs `goodreads_reviews_spoiler.json.gz`, `goodreads_reviews_spoiler_raw.json.g
 `goodreads_books.json.gz` in `datasets/`.
 
 ```bash
-pip install -r requirements.txt
-python -m pytest tests
 python scripts/p1_ingest.py --config configs/p1_ingest.yaml
 python scripts/p1_stats.py --config configs/p1_ingest.yaml
 ```
@@ -41,8 +50,8 @@ leaving them out gives the series-leakage robustness check without retraining.
 
 ### Audit books
 
-Needs `goodreads_book_authors.json.gz` (UCSD) in `datasets/` and the CMU Book Summary Dataset copy
-named in the config.
+Needs `goodreads_book_authors.json.gz` (UCSD) and a copy of the CMU Book Summary Dataset; `download.py`
+fetches both.
 
 ```bash
 python scripts/p2_audit_books.py --config configs/p2_audit_books.yaml
@@ -50,3 +59,18 @@ python scripts/p2_audit_books.py --config configs/p2_audit_books.yaml
 
 `splits/audit_books.csv` is the frozen list; its hash is in `splits/audit_books_manifest.json`.
 `data/summaries/plot_summaries.parquet` also covers validation works, for the audit pilots.
+
+## P3: context windows
+
+```bash
+python scripts/p3_context.py --config configs/p3_context.yaml
+```
+
+Run it after `p2_splits.py`, and again whenever P2 is rerun: P2 rewrites `data/eval/sentences.parquet`
+without the `position` and `tag_run` flags that P3 adds. The first run downloads three tokenizers
+(about 5 MB, no model weights).
+
+The context tables and the ±2 annotation view go to `data/p3/` (never committed); the truncation
+report and the manifest go to `results/p3/`. P6 builds every model input with `assemble` in
+`src/spoiler_shield/data/context.py` (`context=False` for D1). The specification is
+`docs/p3-context-windows.md`.
