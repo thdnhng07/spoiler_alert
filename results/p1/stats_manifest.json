@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-21T01:15:22+00:00",
-  "git_commit": "96ee2cfe689dad13ffb2cebc3762dd24de3d83e0-dirty",
+  "created_utc": "2026-12-24T01:37:43+00:00",
+  "git_commit": "d34ddb0b4041db991d249bfa5a8d64ad53187f9b-dirty",
   "config": {
     "stage": "P1",
     "inputs": {
@@ -106,23 +106,23 @@
   "inputs": {
     "sentences": {
       "path": "data/p1/sentences.parquet",
-      "sha256": "08ebea98644afb33e5f23e455e9eb38f4c26acae5c0c326b2c72c4226adeed11"
+      "sha256": "6d94ca2a6d8a89893d94b1a547767b8cb81508b8497999d282cdfa8eb5eaf859"
     },
     "reviews": {
       "path": "data/p1/reviews.parquet",
-      "sha256": "30ac912187e35e8a60b207f558f64b8fd9a4929f6a7f18f34923ddfd68040a4a"
+      "sha256": "edf2d7253bf9b4bef130028dd2847430c27068208861f73db3fee1301ef64259"
     },
     "editions": {
       "path": "data/p1/editions.parquet",
-      "sha256": "17b20b6e68c9a536e76d6a67bec0d73d57d9798758247a11b0473ec5a1015f18"
+      "sha256": "c41b3d981edf3c745c42d1d04ad40d6b08eea7fbaed630bb42a1f89dec011835"
     },
     "books": {
       "path": "data/p1/books.parquet",
-      "sha256": "50f05799b330e6fa175e4107ebb4a5349cc2727f49870a264051685a5abda1da"
+      "sha256": "c42d8c44f01ce557106eff9e62d46829f37ebea21f4c01f327e3c1aaa2568793"
     },
     "segmentation": {
       "path": "data/p1/segmentation.parquet",
-      "sha256": "b0109c8cdc9b75ec99e23ec1a0e43e44bad2b5ea195963f12ec08a9f06ea821e"
+      "sha256": "9a738186e366ea0b90d421ca12dff9142350f39f12964e859ffef8f91482a49c"
     }
   },
   "stage": "P1"
