@@ -1,0 +1,40 @@
+split,measure,count,of,pct
+train,tagged,6441,200002,3.2205
+train,tagged | previous tagged,5211,6205,83.9807
+train,tagged | previous untagged,1206,178633,0.6751
+train,starts a run | tagged,1230,6441,19.0964
+train,single-sentence reviews,995,15164,6.5616
+train,tagged | position first,23,14169,0.1623
+train,tagged | position middle,6182,170669,3.6222
+train,tagged | position last,235,14169,1.6586
+train,tagged | position only,1,995,0.1005
+train,'spoiler' in a neighbour | tagged,96,6441,1.4905
+train,'spoiler' in a neighbour | untagged,1527,193561,0.7889
+train,spacing cleaned | tagged,461,6441,7.1573
+train,spacing cleaned | untagged,1618,193561,0.8359
+validation,tagged,2578,100008,2.5778
+validation,tagged | previous tagged,1989,2454,81.0513
+validation,tagged | previous untagged,577,90006,0.6411
+validation,starts a run | tagged,589,2578,22.8472
+validation,single-sentence reviews,547,7548,7.247
+validation,tagged | position first,12,7001,0.1714
+validation,tagged | position middle,2442,85459,2.8575
+validation,tagged | position last,124,7001,1.7712
+validation,tagged | position only,0,547,0.0
+validation,'spoiler' in a neighbour | tagged,36,2578,1.3964
+validation,'spoiler' in a neighbour | untagged,685,97430,0.7031
+validation,spacing cleaned | tagged,239,2578,9.2708
+validation,spacing cleaned | untagged,766,97430,0.7862
+test,tagged,3345,100004,3.3449
+test,tagged | previous tagged,2689,3225,83.3798
+test,tagged | previous untagged,646,89072,0.7253
+test,starts a run | tagged,656,3345,19.6114
+test,single-sentence reviews,591,7707,7.6684
+test,tagged | position first,9,7116,0.1265
+test,tagged | position middle,3216,85181,3.7755
+test,tagged | position last,119,7116,1.6723
+test,tagged | position only,1,591,0.1692
+test,'spoiler' in a neighbour | tagged,63,3345,1.8834
+test,'spoiler' in a neighbour | untagged,757,96659,0.7832
+test,spacing cleaned | tagged,267,3345,7.9821
+test,spacing cleaned | untagged,762,96659,0.7883

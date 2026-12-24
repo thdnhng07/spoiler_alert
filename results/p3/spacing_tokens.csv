@@ -1,0 +1,10 @@
+tokenizer,split,sentences_cleaned,token_changes,token_changes_tagged
+distilbert,train,2079,0,0
+distilbert,validation,1005,0,0
+distilbert,test,1029,0,0
+deberta,train,2079,1355,206
+deberta,validation,1005,681,109
+deberta,test,1029,631,108
+modernbert,train,2079,2079,461
+modernbert,validation,1005,1005,239
+modernbert,test,1029,1029,267

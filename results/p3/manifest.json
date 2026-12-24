@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-12-24T04:58:52+00:00",
+  "git_commit": "d34ddb0b4041db991d249bfa5a8d64ad53187f9b-dirty",
+  "config": {
+    "stage": "P3",
+    "inputs": {
+      "train": "data/splits/train.parquet",
+      "validation": "data/splits/validation.parquet",
+      "test": "data/splits/test.parquet",
+      "split_manifest": "splits/manifest.json",
+      "frozen_reviews": "splits/reviews.csv"
+    },
+    "outputs": {
+      "tables_dir": "data/p3",
+      "annotation_view": "data/p3/annotation_view.parquet",
+      "eval_table": "data/eval/sentences.parquet",
+      "stats_dir": "results/p3"
+    },
+    "tokenizers": {
+      "distilbert": {
+        "name": "distilbert/distilbert-base-uncased",
+        "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be"
+      },
+      "deberta": {
+        "name": "microsoft/deberta-v3-base",
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+      },
+      "modernbert": {
+        "name": "answerdotai/ModernBERT-base",
+        "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8"
+      }
+    }
+  },
+  "inputs": {
+    "train": {
+      "path": "data/splits/train.parquet",
+      "sha256": "fbae8569c3734b58e9cdf534db17e406bfd3b14850f4fd0749a3631f4c03aa6b"
+    },
+    "validation": {
+      "path": "data/splits/validation.parquet",
+      "sha256": "a093cd5cbaf218cb2918c89a63e0fb3e0003ac4f5160175105f9b95870af2f36"
+    },
+    "test": {
+      "path": "data/splits/test.parquet",
+      "sha256": "b1b262e4183f55086b54029951892e7f02f18f7ed2396c300fc12f769495d2a3"
+    },
+    "split_manifest": {
+      "path": "splits/manifest.json",
+      "sha256": "777eadac5af4f090bf7ba0eb2b3757afd7f6ae4ed06617c0842164de1b8da80a"
+    },
+    "frozen_reviews": {
+      "path": "splits/reviews.csv",
+      "sha256": "75ed820c1f942182e53dbb5a35af96eb04202e3012d732a8f1298efbfec425ea"
+    }
+  },
+  "stage": "P3",
+  "split_hash": "3aa788356124fe435455ae3b57c1b69a5055e774e3f44dee57bc1948192f285e",
+  "template_version": 1,
+  "spacing_version": 1,
+  "max_length": 128,
+  "encoder_limit": 512,
+  "libraries": {
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "sentencepiece": "0.2.3"
+  },
+  "rows": {
+    "context_train": 200002,
+    "context_validation": 100008,
+    "context_test": 100004,
+    "annotation_view": 200012
+  },
+  "content_hashes": {
+    "context_train": "7aa2727768236417d86704f93ae45689651d06a54cc380fabe814c19a13cfff6",
+    "context_validation": "16458422d19d8407dc8a4fe073ea1cce6da811672a02012bb92041d87d7498c2",
+    "context_test": "f40fcf63300566c1069ed57d218a2629fdd9880abe2e2151fff519015fa5b1d6",
+    "annotation_view": "ca1c210738b144df5887a48b9353ad9f78f090e092fa6df354db589c3ef77371"
+  }
+}
