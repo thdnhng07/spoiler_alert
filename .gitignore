@@ -1,5 +1,5 @@
 .venv
-.github
+.github/modernize/
 
 __pycache__/
 
