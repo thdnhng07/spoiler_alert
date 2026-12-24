@@ -1,0 +1,25 @@
+# P3: context windows (owner: Thanh). Specification: docs/p3-context-windows.md
+# Run after P2, and again whenever P2 is rerun, because P2 rewrites eval_table without the flags:
+#      python scripts/p3_context.py --config configs/p3_context.yaml
+# train_review_disjoint is left out on purpose: it holds tags of validation and test books.
+stage: P3
+
+inputs:
+  train: data/splits/train.parquet
+  validation: data/splits/validation.parquet
+  test: data/splits/test.parquet
+  split_manifest: splits/manifest.json
+  frozen_reviews: splits/reviews.csv
+
+outputs:
+  tables_dir: data/p3                                 # context_<split>.parquet (review text: never commit)
+  annotation_view: data/p3/annotation_view.parquet    # docs/interfaces.md section 4
+  eval_table: data/eval/sentences.parquet             # P2's table; P3 adds position and tag_run
+  stats_dir: results/p3
+
+# Tokenizer files only, fixed to one revision each. The 128-token budget is part of the template
+# (src/spoiler_shield/data/context.py), so P6 cannot drift from what is measured here.
+tokenizers:
+  distilbert: {name: distilbert/distilbert-base-uncased, revision: 12040accade4e8a0f71eabdb258fecc2e7e948be}
+  deberta: {name: microsoft/deberta-v3-base, revision: 8ccc9b6f36199bec6961081d44eb72fb3f7353f3}
+  modernbert: {name: answerdotai/ModernBERT-base, revision: 8949b909ec900327062f0ebf497f51aef5e6f0c8}

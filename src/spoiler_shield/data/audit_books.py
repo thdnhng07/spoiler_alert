@@ -24,19 +24,19 @@ def _plain(text: str) -> str:
     return " ".join(re.sub(r"[\W_]+", " ", text).split())
 
 
-def title_key(title: str | None) -> str:
+def title_key(title: str | float | None) -> str:
     """Title without its series note or leading article: 'The Fire (X, #2)' -> 'fire'.
 
     Subtitles stay: 'A Game of Thrones: The Graphic Novel' is not 'A Game of Thrones'.
     """
-    title = re.sub(r"\s*\([^()]*#[^()]*\)\s*$", "", title or "")
+    title = re.sub(r"\s*\([^()]*#[^()]*\)\s*$", "", title if isinstance(title, str) else "")
     return re.sub(r"^(the|a|an) ", "", _plain(title))
 
 
-def author_keys(names: str | None) -> set[tuple[str, str]]:
+def author_keys(names: str | float | None) -> set[tuple[str, str]]:
     """(last name, first initial) of each author in a string such as 'A. Smith, Bo Lee and C. Ray'."""
     keys = set()
-    for name in re.split(r",|;|&|\band\b", names or ""):
+    for name in re.split(r",|;|&|\band\b", names if isinstance(names, str) else ""):
         words = [w for w in _plain(name).split() if w not in _SUFFIXES]
         if words:
             keys.add((words[-1], words[0][0]))
@@ -71,8 +71,7 @@ def match_summaries(editions: pd.DataFrame, summaries: pd.DataFrame) -> pd.DataF
     left = pd.DataFrame({"work_id": editions["work_id"], "title": editions["title"].map(title_key),
                          "keys": editions["author"].map(author_keys)})
     right = pd.DataFrame({"title": summaries["title"].map(title_key),
-                          "summary_keys": summaries["author"].map(
-                              lambda a: author_keys(a) if isinstance(a, str) else set()),
+                          "summary_keys": summaries["author"].map(author_keys),
                           "plot_summary": summaries["summary"].map(html.unescape).str.strip()})
     pairs = left[left["title"] != ""].merge(right.reset_index(names="row"), on="title")
     pairs = pairs[[not a.isdisjoint(b) for a, b in zip(pairs["keys"], pairs["summary_keys"])]]

@@ -51,12 +51,16 @@ def sha256_file(path: str | Path, chunk_size: int = 1 << 20) -> str:
 
 
 def git_commit(root: Path = REPO_ROOT) -> str | None:
-    """HEAD commit, with '-dirty' when the working tree has uncommitted changes."""
+    """HEAD commit, with '-dirty' when code or configs have uncommitted changes.
+
+    Results do not count: a run writes them itself, so every run would look dirty.
+    """
     try:
         head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True,
                               text=True, check=True).stdout.strip()
-        status = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True,
-                                text=True, check=True).stdout.strip()
+        status = subprocess.run(
+            ["git", "status", "--porcelain", "--", "src", "scripts", "configs"], cwd=root,
+            capture_output=True, text=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return None
     return head + ("-dirty" if status else "")
