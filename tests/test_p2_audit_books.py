@@ -14,7 +14,7 @@ from spoiler_shield.data import audit_books as ab
     ("Ender\u2019s Game", "enders game"),
     ("A Game of Thrones: The Graphic Novel", "game of thrones the graphic novel"),
     ("Emma (Graphic Novel)", "emma graphic novel"),
-    (None, ""),
+    (None, ""), (float("nan"), ""),  # pandas 3 reads a missing string as nan
 ])
 def test_title_key(title, key):
     assert ab.title_key(title) == key
@@ -23,7 +23,7 @@ def test_title_key(title, key):
 def test_author_keys():
     assert ab.author_keys("George R.R. Martin") == ab.author_keys("George R. R. Martin")
     assert ab.author_keys("Bo Lee, Al Ray Jr. and C. Sand") == {("lee", "b"), ("ray", "a"), ("sand", "c")}
-    assert ab.author_keys(None) == set()
+    assert ab.author_keys(None) == ab.author_keys(float("nan")) == set()
 
 
 def _match(editions, summaries):
