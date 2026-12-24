@@ -1,5 +1,6 @@
 .venv
 .github/modernize/
+.github/workflow/
 
 __pycache__/
 
