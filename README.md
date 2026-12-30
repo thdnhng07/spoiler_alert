@@ -88,3 +88,18 @@ results to `results/p4/`. C is chosen on validation tags; test tags are dropped 
 read. All text goes through P3's `clean_spacing` first. `TFIDF_LR_RD` is the review-disjoint run.
 `SBERT_LR` uses all-MiniLM-L6-v2 (pinned revision in the config); its vectors in `data/p4/sbert/` are
 reused by P5. `--models NAME` runs one model and writes `results/p4/*_NAME.*` instead.
+
+## P5: cross-fitted ĝ, H, random control, F
+
+```bash
+python scripts/p5_ghat.py --config configs/p5_ghat.yaml   # after p4_embed.py; about 2 minutes
+```
+
+ĝ is SBERT + LR fitted **without** class weights, so that it stays on the probability scale, with C
+chosen on validation log loss. On training sentences ĝ is out-of-fold (5-fold GroupKFold by work).
+H is the top 2% of untagged training sentences by ĝ, the random control is the same number of random
+untagged sentences, and F is the untagged sentences above the mean ĝ of tagged ones (which is also
+the provisional ĉ). ĝ fitted on all of train scores the validation and test sentences, and the audit
+books' test sentences form the frame for the mined and prevalence samples. No audit sample is drawn
+here: that waits for the registered pre-registration. Outputs: ĝ and the sets in `data/p5/`
+(not in git), numbers in `results/p5/`.

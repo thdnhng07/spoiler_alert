@@ -1,0 +1,98 @@
+{
+  "created_utc": "2026-12-30T08:43:00+00:00",
+  "git_commit": "0e49b44214a6fef76fad33d2f5c4112b090a29ce-dirty",
+  "config": {
+    "stage": "P5",
+    "inputs": {
+      "split_manifest": "splits/manifest.json",
+      "train": "data/splits/train.parquet",
+      "validation": "data/splits/validation.parquet",
+      "test": "data/splits/test.parquet",
+      "audit_books": "splits/audit_books.csv",
+      "embeddings_dir": "data/p4/sbert",
+      "embed_manifest": "results/p4/embed_manifest.json"
+    },
+    "outputs": {
+      "g_train": "data/p5/g_train.parquet",
+      "g_eval": "data/p5/g_eval.parquet",
+      "sets": "data/p5/sets.parquet",
+      "audit_frame": "data/p5/audit_frame.parquet",
+      "stats_dir": "results/p5"
+    },
+    "C_grid": [
+      1e-05,
+      3e-05,
+      0.0001,
+      0.0003,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1,
+      3
+    ],
+    "n_folds": 5,
+    "mined_share": 0.02,
+    "random_control_label": "spoiler-shield/p5/random_control",
+    "frame_quantiles": [
+      0.1,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.75,
+      0.8,
+      0.9,
+      0.95,
+      0.98,
+      0.99
+    ]
+  },
+  "inputs": {
+    "split_manifest": {
+      "path": "splits/manifest.json",
+      "sha256": "9cb194a81c55f14fd5a3e57cfdf125252fe268d52899330f437190371d502d39"
+    },
+    "audit_books": {
+      "path": "splits/audit_books.csv",
+      "sha256": "730d6bcdfa551c0a066bbe15cbdcf5f452827fb328c16b0c4f19dc0fc119c98e"
+    },
+    "embed_manifest": {
+      "path": "results/p4/embed_manifest.json",
+      "sha256": "d5d70b1cb2a3c672578164d2bf9191e20f12aecbfccce108cd06340ceeb7d430"
+    },
+    "train": {
+      "path": "data/splits/train.parquet",
+      "sha256": "47edecb9b0ef8fce018d4f3f29748a4569b9e2d87dad82e8119ded3659f8940a"
+    },
+    "validation": {
+      "path": "data/splits/validation.parquet",
+      "sha256": "b61e78c9730e4108b5ef21a46fb2a5f3d0681460f7a9e26074b99c2b4ca0b339"
+    },
+    "test": {
+      "path": "data/splits/test.parquet",
+      "sha256": "86237880835911c4625153584aad61c7afdb4a832d29e6d29617f72ebe67e139"
+    },
+    "embeddings": [
+      {
+        "path": "data/p4/sbert/train.npy",
+        "sha256": "682f3dd379be302c5b768348c217578ee086e23e27970d26d39fac5d4bb12731"
+      },
+      {
+        "path": "data/p4/sbert/validation.npy",
+        "sha256": "a875e411e07e29ad1ec2d9a857bdd681f9564ad3aafaf7e8fff50a7b9a6dcbc9"
+      },
+      {
+        "path": "data/p4/sbert/test.npy",
+        "sha256": "b4e5a952fea958cbc05b4c5ef9ff27c9cbbf82a85f930b0623902547bdb98351"
+      }
+    ]
+  },
+  "stage": "P5",
+  "split_hash": "3aa788356124fe435455ae3b57c1b69a5055e774e3f44dee57bc1948192f285e"
+}

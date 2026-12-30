@@ -1,0 +1,88 @@
+{
+  "C": 0.0003,
+  "n_folds": 5,
+  "train": {
+    "sentences": 200002,
+    "tagged": 6441,
+    "tag_rate": 0.03220467795322047,
+    "oof_g_tagged": {
+      "mean": 0.0613363181813842,
+      "median": 0.04831020534038544,
+      "min": 0.001560718403197825,
+      "max": 0.36413514614105225
+    },
+    "oof_g_untagged": {
+      "mean": 0.031134909186680732,
+      "median": 0.022630887106060982,
+      "min": 0.0008261371403932571,
+      "max": 0.37538033723831177
+    },
+    "oof_ap": 0.09657804252854311,
+    "fold_sentences": [
+      40001,
+      40001,
+      40000,
+      40000,
+      40000
+    ]
+  },
+  "validation": {
+    "sentences": 100008,
+    "tag_rate": 0.025777937764978803,
+    "ap": 0.08058390248437165,
+    "mean_g": 0.03262677788734436
+  },
+  "provisional_c_hat": 0.0613363181813842,
+  "provisional_c_hat_note": "mean out-of-fold g-hat over tagged training sentences (Elkan and Noto); assumes tagging at random among spoilers",
+  "implied_spoiler_share": 0.5250507188577013,
+  "implied_spoiler_share_note": "training tag rate / provisional c-hat",
+  "sets": {
+    "untagged": 193561,
+    "H": 3871,
+    "H_g_cutoff": 0.11576548963785172,
+    "random_control": 3871,
+    "F": 23059,
+    "F_g_cutoff": 0.0613363181813842,
+    "H_and_F": {
+      "both": 3871,
+      "share_of_first": 1.0,
+      "share_of_second": 0.1678737152521792
+    },
+    "H_and_random_control": {
+      "both": 97,
+      "share_of_first": 0.025058124515629037,
+      "share_of_second": 0.025058124515629037
+    },
+    "F_and_random_control": {
+      "both": 448,
+      "share_of_first": 0.01942842274166269,
+      "share_of_second": 0.11573236889692586
+    }
+  },
+  "audit_frame": {
+    "books": 70,
+    "sentences": 8792,
+    "tagged": 296,
+    "untagged": 8496,
+    "mined_pool": 169,
+    "mined_pool_g_cutoff": 0.11545935273170471,
+    "untagged_above_train_H_cutoff": 166,
+    "untagged_above_c_hat": 931,
+    "untagged_g_quantiles": {
+      "0.1": 0.005953286774456501,
+      "0.2": 0.008737707510590553,
+      "0.25": 0.010137833654880524,
+      "0.3": 0.011829463765025139,
+      "0.4": 0.015604114159941673,
+      "0.5": 0.02030397765338421,
+      "0.6": 0.02631278522312641,
+      "0.7": 0.033973708748817444,
+      "0.75": 0.039027296006679535,
+      "0.8": 0.04508291557431221,
+      "0.9": 0.06374460458755493,
+      "0.95": 0.08518799394369125,
+      "0.98": 0.11485976725816727,
+      "0.99": 0.14483937621116638
+    }
+  }
+}
