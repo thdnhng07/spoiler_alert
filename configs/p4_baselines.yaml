@@ -1,0 +1,38 @@
+# P4: feature baselines (owner: Trung).
+# Run: python scripts/p4_dfiif.py --config configs/p4_baselines.yaml      (once; streams every review)
+#      python scripts/p4_embed.py --config configs/p4_baselines.yaml      (once; about 2 h on a 2-core CPU)
+#      python scripts/p4_baselines.py --config configs/p4_baselines.yaml
+# C is chosen on validation tags only. Test tags are never read: P7 (Hieu) scores the test pool.
+stage: P4
+
+inputs:
+  split_manifest: splits/manifest.json
+  works: splits/works.csv
+  train: data/splits/train.parquet
+  validation: data/splits/validation.parquet
+  test: data/splits/test.parquet
+  train_review_disjoint: data/splits/train_review_disjoint.parquet  # TFIDF_LR_RD only
+  sentences: data/p1/sentences.parquet   # every review, untagged use only (DF-IIF)
+  reviews: data/p1/reviews.parquet       # tag counts of training works (reviewer tag rate)
+
+outputs:
+  dfiif: data/p4/dfiif.parquet           # per sampled sentence
+  embeddings_dir: data/p4/sbert          # <sample>.npy and <sample>_ids.parquet; P5 reuses train
+  scores_dir: data/scores                # <model>.parquet, docs/interfaces.md section 2
+  stats_dir: results/p4
+
+tfidf: {ngram_range: [1, 2], min_df: 2, sublinear_tf: true, lowercase: true}
+dfiif_min_df: 2            # unigram vocabulary of DF-IIF, fitted on training sentences
+# Sentence-BERT: all-MiniLM-L6-v2 (Apache-2.0), fixed revision; weights SHA-256 53aa5117...d9db.
+sbert: {name: sentence-transformers/all-MiniLM-L6-v2, revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41,
+        batch_size: 256, max_length: 256}
+C_grid: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0]
+
+# Model IDs from docs/interfaces.md section 8; TFIDF_LR_RD is new (the review-disjoint run).
+models:
+  LR_struct:        {train: train, tfidf: false, dense: [structural]}
+  TFIDF_LR:         {train: train, tfidf: true,  dense: []}
+  TFIDF_LR_RD:      {train: train_review_disjoint, tfidf: true, dense: []}
+  TFIDF_LR_DFIIF:   {train: train, tfidf: true,  dense: [dfiif]}
+  TFIDF_LR_TAGRATE: {train: train, tfidf: true,  dense: [tagrate]}
+  SBERT_LR:         {train: train, tfidf: false, dense: [sbert]}

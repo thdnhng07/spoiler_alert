@@ -8,8 +8,13 @@ PyYAML==6.0.5
 matplotlib==3.11.2
 jupyter==1.1.1
 pytest==9.2.0
+# P4 linear baselines.
+scikit-learn==1.9.0
+scipy==1.17.1
 # Tokenizers: another version can change P3's tokens. protobuf reads DeBERTa's file.
 transformers==5.27.1
 tokenizers==0.23.3
 sentencepiece==0.2.3
 protobuf==7.37.1
+# P4 SBERT embeddings. The vectors in data/p4/sbert were made with the CPU build.
+torch==2.12.1

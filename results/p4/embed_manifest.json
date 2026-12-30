@@ -1,0 +1,112 @@
+{
+  "created_utc": "2026-12-30T07:19:20+00:00",
+  "git_commit": "a77ce24b92fa548469162e02cfb6e113cc9aab13-dirty",
+  "config": {
+    "stage": "P4",
+    "inputs": {
+      "split_manifest": "splits/manifest.json",
+      "works": "splits/works.csv",
+      "train": "data/splits/train.parquet",
+      "validation": "data/splits/validation.parquet",
+      "test": "data/splits/test.parquet",
+      "train_review_disjoint": "data/splits/train_review_disjoint.parquet",
+      "sentences": "data/p1/sentences.parquet",
+      "reviews": "data/p1/reviews.parquet"
+    },
+    "outputs": {
+      "dfiif": "data/p4/dfiif.parquet",
+      "embeddings_dir": "data/p4/sbert",
+      "scores_dir": "data/scores",
+      "stats_dir": "results/p4"
+    },
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "sublinear_tf": true,
+      "lowercase": true
+    },
+    "dfiif_min_df": 2,
+    "sbert": {
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "batch_size": 256,
+      "max_length": 256
+    },
+    "C_grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0
+    ],
+    "models": {
+      "LR_struct": {
+        "train": "train",
+        "tfidf": false,
+        "dense": [
+          "structural"
+        ]
+      },
+      "TFIDF_LR": {
+        "train": "train",
+        "tfidf": true,
+        "dense": []
+      },
+      "TFIDF_LR_RD": {
+        "train": "train_review_disjoint",
+        "tfidf": true,
+        "dense": []
+      },
+      "TFIDF_LR_DFIIF": {
+        "train": "train",
+        "tfidf": true,
+        "dense": [
+          "dfiif"
+        ]
+      },
+      "TFIDF_LR_TAGRATE": {
+        "train": "train",
+        "tfidf": true,
+        "dense": [
+          "tagrate"
+        ]
+      },
+      "SBERT_LR": {
+        "train": "train",
+        "tfidf": false,
+        "dense": [
+          "sbert"
+        ]
+      }
+    }
+  },
+  "inputs": {
+    "split_manifest": {
+      "path": "splits/manifest.json",
+      "sha256": "9cb194a81c55f14fd5a3e57cfdf125252fe268d52899330f437190371d502d39"
+    },
+    "validation": {
+      "path": "data/splits/validation.parquet",
+      "sha256": "b61e78c9730e4108b5ef21a46fb2a5f3d0681460f7a9e26074b99c2b4ca0b339"
+    },
+    "test": {
+      "path": "data/splits/test.parquet",
+      "sha256": "86237880835911c4625153584aad61c7afdb4a832d29e6d29617f72ebe67e139"
+    },
+    "train": {
+      "path": "data/splits/train.parquet",
+      "sha256": "47edecb9b0ef8fce018d4f3f29748a4569b9e2d87dad82e8119ded3659f8940a"
+    }
+  },
+  "stage": "P4",
+  "model": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "batch_size": 256,
+    "max_length": 256
+  }
+}

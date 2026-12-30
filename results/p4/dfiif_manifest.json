@@ -1,0 +1,90 @@
+{
+  "created_utc": "2026-12-30T05:24:20+00:00",
+  "git_commit": "a77ce24b92fa548469162e02cfb6e113cc9aab13-dirty",
+  "config": {
+    "stage": "P4",
+    "inputs": {
+      "split_manifest": "splits/manifest.json",
+      "works": "splits/works.csv",
+      "train": "data/splits/train.parquet",
+      "validation": "data/splits/validation.parquet",
+      "test": "data/splits/test.parquet",
+      "train_review_disjoint": "data/splits/train_review_disjoint.parquet",
+      "sentences": "data/p1/sentences.parquet",
+      "reviews": "data/p1/reviews.parquet"
+    },
+    "outputs": {
+      "dfiif": "data/p4/dfiif.parquet",
+      "scores_dir": "data/scores",
+      "stats_dir": "results/p4"
+    },
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "sublinear_tf": true,
+      "lowercase": true
+    },
+    "dfiif_min_df": 2,
+    "C_grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0
+    ],
+    "models": {
+      "LR_struct": {
+        "train": "train",
+        "tfidf": false,
+        "dense": [
+          "structural"
+        ]
+      },
+      "TFIDF_LR": {
+        "train": "train",
+        "tfidf": true,
+        "dense": []
+      },
+      "TFIDF_LR_RD": {
+        "train": "train_review_disjoint",
+        "tfidf": true,
+        "dense": []
+      },
+      "TFIDF_LR_DFIIF": {
+        "train": "train",
+        "tfidf": true,
+        "dense": [
+          "dfiif"
+        ]
+      },
+      "TFIDF_LR_TAGRATE": {
+        "train": "train",
+        "tfidf": true,
+        "dense": [
+          "tagrate"
+        ]
+      }
+    }
+  },
+  "inputs": {
+    "split_manifest": {
+      "path": "splits/manifest.json",
+      "sha256": "9cb194a81c55f14fd5a3e57cfdf125252fe268d52899330f437190371d502d39"
+    },
+    "works": {
+      "path": "splits/works.csv",
+      "sha256": "0134d839fd23316a31b9e2deb1cf2660e160f5844a30dc232288436e27ec4645"
+    }
+  },
+  "stage": "P4",
+  "counts": {
+    "vocabulary": 29177,
+    "works": 21019,
+    "reviews": 1378033,
+    "sentences": 400014
+  }
+}

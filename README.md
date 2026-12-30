@@ -74,3 +74,17 @@ The context tables and the ±2 annotation view go to `data/p3/` (never committed
 report and the manifest go to `results/p3/`. P6 builds every model input with `assemble` in
 `src/spoiler_shield/data/context.py` (`context=False` for D1). The specification is
 `docs/p3-context-windows.md`.
+
+## P4: feature baselines
+
+```bash
+python scripts/p4_dfiif.py --config configs/p4_baselines.yaml       # once; streams every review
+python scripts/p4_embed.py --config configs/p4_baselines.yaml       # once; SBERT vectors, ~100 min on CPU, resumable
+python scripts/p4_baselines.py --config configs/p4_baselines.yaml
+```
+
+Writes one score file per model to `data/scores/` (docs/interfaces.md section 2) and the validation
+results to `results/p4/`. C is chosen on validation tags; test tags are dropped on loading and never
+read. All text goes through P3's `clean_spacing` first. `TFIDF_LR_RD` is the review-disjoint run.
+`SBERT_LR` uses all-MiniLM-L6-v2 (pinned revision in the config); its vectors in `data/p4/sbert/` are
+reused by P5. `--models NAME` runs one model and writes `results/p4/*_NAME.*` instead.

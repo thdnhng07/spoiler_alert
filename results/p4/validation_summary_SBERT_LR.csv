@@ -1,0 +1,2 @@
+model,train_sample,train_sentences,features,C,validation_ap,validation_tag_rate
+SBERT_LR,train,200002,384,0.1,0.0774,0.02578

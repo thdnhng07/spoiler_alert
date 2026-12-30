@@ -1,0 +1,6 @@
+model,train_sample,train_sentences,features,C,validation_ap,validation_tag_rate
+LR_struct,train,200002,16,0.01,0.05066,0.02578
+TFIDF_LR,train,200002,217264,0.3,0.07063,0.02578
+TFIDF_LR_RD,train_review_disjoint,200087,218562,0.3,0.07316,0.02578
+TFIDF_LR_DFIIF,train,200002,217266,0.3,0.0703,0.02578
+TFIDF_LR_TAGRATE,train,200002,217266,0.1,0.15955,0.02578
